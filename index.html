@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hana Nail Studio | 东京美甲工作室</title>
+<meta name="description" content="东京日系美甲工作室，专注凝胶美甲、光疗美甲、卸甲护理。华人美甲师，中文预约，LINE/小红书均可联系。">
+<meta name="keywords" content="东京美甲,日本美甲,华人美甲师,凝胶美甲,东京nail,日系美甲">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"Hana Nail Studio","description":"东京日系美甲工作室","areaServed":"Tokyo, Japan","availableLanguage":["Chinese","Japanese"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --pink:    #F2C4CE;
+  --pink-d:  #D9889A;
+  --pink-l:  #FDF0F3;
+  --mint:    #C4E0D6;
+  --mint-d:  #7DB8A4;
+  --mint-l:  #EEF8F5;
+  --cream:   #FBF7F4;
+  --white:   #FFFFFF;
+  --text:    #3A2E35;
+  --muted:   #9A8890;
+  --border:  #EDE0E5;
+  --accent:  #C9748A;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Zen Maru Gothic',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.75;
+  font-size:15px;
+  cursor:default;
+}
+
+/* ── 樱花粒子背景 ── */
+.sakura-bg{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;overflow:hidden;
+}
+.petal{
+  position:absolute;
+  width:8px;height:8px;
+  background:var(--pink);
+  border-radius:0 50% 50% 50%;
+  opacity:0;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  0%{transform:translateY(-20px) rotate(0deg);opacity:0.7}
+  100%{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(251,247,244,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:58px;
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-style:italic;
+  color:var(--accent);letter-spacing:0.04em;
+}
+.logo span{font-family:'Zen Maru Gothic',sans-serif;font-size:0.7rem;font-style:normal;color:var(--muted);display:block;letter-spacing:0.15em;margin-top:-4px}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{font-size:0.82rem;color:var(--muted);text-decoration:none;letter-spacing:0.08em;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-book{
+  background:var(--pink);color:var(--accent);
+  padding:0.4rem 1.2rem;border-radius:2rem;
+  font-size:0.82rem;font-weight:700;text-decoration:none;
+  letter-spacing:0.06em;transition:all 0.2s;border:none;
+}
+.nav-book:hover{background:var(--accent);color:white}
+
+/* ── HERO ── */
+.hero{
+  position:relative;z-index:1;
+  min-height:92vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:0;
+  max-width:1200px;margin:0 auto;padding:5rem 2rem 4rem;
+}
+.hero-left{padding-right:3rem}
+.hero-season{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:var(--pink-l);border:1px solid var(--pink);
+  color:var(--accent);font-size:0.78rem;letter-spacing:0.1em;
+  padding:0.3rem 1rem;border-radius:2rem;margin-bottom:1.8rem;
+}
+.hero-season::before{content:'✿';font-size:0.9rem}
+h1.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.4rem,5vw,3.8rem);
+  line-height:1.15;
+  color:var(--text);
+  margin-bottom:0.6rem;
+}
+h1.hero-title em{color:var(--accent);font-style:italic}
+.hero-sub{font-size:0.95rem;color:var(--muted);margin-bottom:2.2rem;max-width:400px}
+.hero-btns{display:flex;gap:0.8rem;flex-wrap:wrap}
+.btn-fill{
+  background:var(--accent);color:white;
+  padding:0.75rem 1.8rem;border-radius:2rem;
+  font-size:0.88rem;font-weight:700;text-decoration:none;
+  transition:all 0.2s;letter-spacing:0.06em;
+}
+.btn-fill:hover{background:var(--pink-d);transform:translateY(-2px)}
+.btn-ghost{
+  border:1.5px solid var(--pink-d);color:var(--accent);
+  padding:0.75rem 1.8rem;border-radius:2rem;
+  font-size:0.88rem;font-weight:700;text-decoration:none;
+  transition:all 0.2s;background:transparent;
+}
+.btn-ghost:hover{background:var(--pink-l)}
+
+/* Hero 右侧图片墙占位 */
+.hero-right{
+  display:grid;grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr;gap:0.8rem;
+  height:480px;
+}
+.hero-img{border-radius:1rem;overflow:hidden;position:relative}
+.hero-img:first-child{grid-row:span 2;border-radius:1.2rem}
+.hero-img svg{width:100%;height:100%;display:block}
+
+/* ── SECTION SHARED ── */
+section{position:relative;z-index:1;padding:5rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+.sec-kana{
+  font-size:0.72rem;letter-spacing:0.22em;color:var(--mint-d);
+  text-transform:uppercase;margin-bottom:0.4rem;display:block;
+}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.6rem,3vw,2.2rem);
+  color:var(--text);margin-bottom:0.6rem;
+}
+.sec-desc{font-size:0.9rem;color:var(--muted);max-width:520px;margin-bottom:2.8rem}
+
+/* ── ABOUT ── */
+#about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-img-wrap{
+  border-radius:2rem 0.5rem 2rem 0.5rem;
+  overflow:hidden;
+  border:1px solid var(--border);
+  height:380px;
+}
+.about-img-wrap svg{width:100%;height:100%;display:block}
+.about-tags{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.tag{
+  background:var(--pink-l);border:1px solid var(--pink);
+  color:var(--accent);font-size:0.75rem;
+  padding:0.2rem 0.8rem;border-radius:1rem;
+}
+.tag.mint{background:var(--mint-l);border-color:var(--mint);color:var(--mint-d)}
+.about-text{font-size:0.9rem;color:var(--muted);line-height:1.9;margin-bottom:1.5rem}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.astat{text-align:center;padding:1rem;background:var(--cream);border-radius:1rem;border:1px solid var(--border)}
+.astat-num{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--accent);font-weight:600}
+.astat-label{font-size:0.75rem;color:var(--muted);margin-top:0.2rem}
+
+/* ── SERVICES ── */
+#services{background:var(--pink-l)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.svc-card{
+  background:white;border:1px solid var(--border);
+  border-radius:1.2rem;padding:1.6rem;
+  transition:all 0.25s;position:relative;overflow:hidden;
+}
+.svc-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--pink),var(--mint));
+  opacity:0;transition:opacity 0.25s;
+}
+.svc-card:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(201,116,138,0.12)}
+.svc-card:hover::before{opacity:1}
+.svc-icon{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--pink-l);display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;margin-bottom:1rem;
+}
+.svc-name{font-size:0.95rem;font-weight:700;color:var(--text);margin-bottom:0.3rem}
+.svc-desc{font-size:0.82rem;color:var(--muted);line-height:1.7;margin-bottom:0.8rem}
+.svc-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:600;color:var(--accent);
+}
+.svc-price span{font-family:'Zen Maru Gothic',sans-serif;font-size:0.75rem;color:var(--muted);font-weight:400}
+.svc-duration{font-size:0.75rem;color:var(--muted);margin-top:0.2rem}
+
+/* ── GALLERY ── */
+#gallery{background:var(--cream)}
+.gallery-intro{margin-bottom:2rem}
+.gallery-filter{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.flt{
+  padding:0.35rem 1rem;border-radius:2rem;font-size:0.8rem;
+  border:1.5px solid var(--border);color:var(--muted);
+  background:white;cursor:pointer;transition:all 0.2s;
+}
+.flt.active,.flt:hover{background:var(--pink);border-color:var(--pink);color:var(--accent)}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:160px;
+  gap:0.8rem;
+}
+.g-item{
+  border-radius:0.8rem;overflow:hidden;
+  position:relative;cursor:pointer;
+  transition:transform 0.2s;
+}
+.g-item.wide{grid-column:span 2}
+.g-item.tall{grid-row:span 2}
+.g-item:hover{transform:scale(1.02)}
+.g-item svg{width:100%;height:100%;display:block}
+.g-label{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent,rgba(58,46,53,0.7));
+  color:white;font-size:0.72rem;padding:1rem 0.8rem 0.5rem;
+  opacity:0;transition:opacity 0.2s;
+}
+.g-item:hover .g-label{opacity:1}
+
+/* ── PROCESS ── */
+#process{background:var(--mint-l)}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.process-steps::before{
+  content:'';position:absolute;top:36px;left:12.5%;right:12.5%;
+  height:1px;background:repeating-linear-gradient(90deg,var(--mint-d) 0,var(--mint-d) 6px,transparent 6px,transparent 14px);
+}
+.pstep{text-align:center;padding:0 1rem 0}
+.pstep-num{
+  width:72px;height:72px;border-radius:50%;
+  background:white;border:2px solid var(--mint);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--mint-d);
+  margin:0 auto 1.2rem;position:relative;z-index:1;
+}
+.pstep-title{font-size:0.9rem;font-weight:700;color:var(--text);margin-bottom:0.4rem}
+.pstep-desc{font-size:0.8rem;color:var(--muted);line-height:1.7}
+
+/* ── REVIEWS ── */
+#reviews{background:var(--white)}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+.rv-card{
+  background:var(--cream);border:1px solid var(--border);
+  border-radius:1.2rem;padding:1.6rem;
+  position:relative;
+}
+.rv-card::before{
+  content:'"';
+  font-family:'Cormorant Garamond',serif;
+  font-size:5rem;line-height:1;
+  color:var(--pink);
+  position:absolute;top:-10px;left:16px;
+}
+.rv-stars{color:var(--pink-d);font-size:0.9rem;letter-spacing:0.1em;margin-bottom:0.8rem;margin-top:1rem}
+.rv-text{font-size:0.87rem;color:var(--muted);line-height:1.8;font-style:italic;margin-bottom:1rem}
+.rv-author{font-size:0.8rem;color:var(--accent);font-weight:700}
+.rv-detail{font-size:0.75rem;color:var(--muted)}
+
+/* ── FAQ ── */
+#faq{background:var(--pink-l)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:860px}
+.faq-item{
+  background:white;border:1px solid var(--border);
+  border-radius:1rem;padding:1.4rem;
+  cursor:pointer;transition:all 0.2s;
+}
+.faq-item:hover{border-color:var(--pink-d)}
+.faq-q{
+  font-size:0.88rem;font-weight:700;color:var(--text);
+  display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;
+}
+.faq-q::after{content:'＋';color:var(--accent);flex-shrink:0;font-size:1rem}
+.faq-a{font-size:0.82rem;color:var(--muted);line-height:1.8;margin-top:0.8rem;display:none}
+.faq-item.open .faq-q::after{content:'－'}
+.faq-item.open .faq-a{display:block}
+
+/* ── BOOK / CTA ── */
+#book{
+  background:var(--accent);
+  position:relative;overflow:hidden;
+}
+#book::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:240px;height:240px;border-radius:50%;
+  background:rgba(255,255,255,0.08);
+}
+#book::after{
+  content:'';position:absolute;bottom:-40px;left:10%;
+  width:160px;height:160px;border-radius:50%;
+  background:rgba(255,255,255,0.06);
+}
+#book .container{text-align:center;position:relative;z-index:1}
+.book-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  color:white;margin-bottom:0.6rem;
+}
+.book-sub{color:rgba(255,255,255,0.8);font-size:0.9rem;margin-bottom:2.5rem}
+.book-methods{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.bm-btn{
+  background:white;color:var(--accent);
+  padding:0.85rem 1.8rem;border-radius:2rem;
+  font-size:0.9rem;font-weight:700;text-decoration:none;
+  display:inline-flex;align-items:center;gap:0.5rem;
+  transition:all 0.2s;
+}
+.bm-btn:hover{background:var(--pink-l);transform:translateY(-2px)}
+.bm-btn svg{flex-shrink:0}
+.book-note{color:rgba(255,255,255,0.65);font-size:0.78rem}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--text);color:rgba(255,255,255,0.45);
+  text-align:center;padding:2rem;font-size:0.8rem;
+}
+footer strong{color:rgba(255,255,255,0.75)}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero-left>*{animation:fadeUp 0.7s ease both}
+.hero-left>*:nth-child(1){animation-delay:0.1s}
+.hero-left>*:nth-child(2){animation-delay:0.25s}
+.hero-left>*:nth-child(3){animation-delay:0.4s}
+.hero-left>*:nth-child(4){animation-delay:0.55s}
+.hero-right{animation:fadeUp 0.8s 0.3s ease both}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding:4rem 1.5rem 3rem}
+  .hero-left{padding-right:0}
+  .hero-right{height:280px}
+  .about-grid{grid-template-columns:1fr}
+  .about-img-wrap{height:260px}
+  .process-steps{grid-template-columns:1fr 1fr}
+  .process-steps::before{display:none}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:140px}
+  .faq-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  section{padding:3.5rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- 樱花粒子 -->
+<div class="sakura-bg" id="sakura"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    Hana Nail
+    <span>花 · ネイルスタジオ</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">关于我们</a></li>
+    <li><a href="#services">服务价格</a></li>
+    <li><a href="#gallery">作品欣赏</a></li>
+    <li><a href="#reviews">客户评价</a></li>
+    <li><a href="#faq">常见问题</a></li>
+  </ul>
+  <a href="#book" class="nav-book">✦ 立即预约</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-season">东京 · 日系美甲工作室</div>
+    <h1 class="hero-title">
+      指尖上的<br>
+      <em>日式美学</em>
+    </h1>
+    <p class="hero-sub">华人美甲师，中文沟通无障碍。专注凝胶美甲、光疗美甲与手部护理，让每一个细节都成为艺术。</p>
+    <div class="hero-btns">
+      <a href="#book" class="btn-fill">✦ 立即预约</a>
+      <a href="#gallery" class="btn-ghost">查看作品</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- 作品展示占位（替换为真实图片） -->
+    <div class="hero-img" style="grid-row:span 2">
+      <svg viewBox="0 0 220 380" xmlns="http://www.w3.org/2000/svg">
+        <rect width="220" height="380" fill="#FBF0F3"/>
+        <circle cx="110" cy="140" r="60" fill="#F2C4CE" opacity="0.6"/>
+        <circle cx="110" cy="140" r="35" fill="#D9889A" opacity="0.5"/>
+        <!-- 花瓣 -->
+        <ellipse cx="110" cy="100" rx="10" ry="20" fill="#F2C4CE" transform="rotate(0 110 140)"/>
+        <ellipse cx="110" cy="100" rx="10" ry="20" fill="#F2C4CE" transform="rotate(60 110 140)"/>
+        <ellipse cx="110" cy="100" rx="10" ry="20" fill="#F2C4CE" transform="rotate(120 110 140)"/>
+        <ellipse cx="110" cy="100" rx="10" ry="20" fill="#F2C4CE" transform="rotate(180 110 140)"/>
+        <ellipse cx="110" cy="100" rx="10" ry="20" fill="#F2C4CE" transform="rotate(240 110 140)"/>
+        <ellipse cx="110" cy="100" rx="10" ry="20" fill="#F2C4CE" transform="rotate(300 110 140)"/>
+        <circle cx="110" cy="140" r="12" fill="#FBF7F4"/>
+        <text x="110" y="240" text-anchor="middle" font-family="Zen Maru Gothic,sans-serif" font-size="12" fill="#C9748A">在此放置作品图片</text>
+        <text x="110" y="260" text-anchor="middle" font-family="Zen Maru Gothic,sans-serif" font-size="10" fill="#D9A0B0">推荐尺寸 400×600px</text>
+      </svg>
+    </div>
+    <div class="hero-img">
+      <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="200" height="180" fill="#EEF8F5"/>
+        <rect x="40" y="40" width="120" height="100" rx="12" fill="#C4E0D6" opacity="0.5"/>
+        <text x="100" y="90" text-anchor="middle" font-family="Zen Maru Gothic,sans-serif" font-size="11" fill="#7DB8A4">作品图片</text>
+        <text x="100" y="108" text-anchor="middle" font-family="Zen Maru Gothic,sans-serif" font-size="9" fill="#9FCFC0">200×180px</text>
+      </svg>
+    </div>
+    <div class="hero-img">
+      <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="200" height="180" fill="#FDF0F3"/>
+        <rect x="40" y="40" width="120" height="100" rx="12" fill="#F2C4CE" opacity="0.5"/>
+        <text x="100" y="90" text-anchor="middle" font-family="Zen Maru Gothic,sans-serif" font-size="11" fill="#C9748A">作品图片</text>
+        <text x="100" y="108" text-anchor="middle" font-family="Zen Maru Gothic,sans-serif" font-size="9" fill="#D9A0B0">200×180px</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <svg viewBox="0 0 440 380" xmlns="http://www.w3.org/2000/svg">
+          <rect width="440" height="380" fill="#FDF0F3"/>
+          <!-- 装饰圆 -->
+          <circle cx="220" cy="160" r="110" fill="#F2C4CE" opacity="0.3"/>
+          <!-- 简约手部轮廓 -->
+          <ellipse cx="220" cy="200" rx="55" ry="90" fill="#FAE4EC" stroke="#D9889A" stroke-width="1.5"/>
+          <ellipse cx="220" cy="120" rx="18" ry="30" fill="#FAE4EC" stroke="#D9889A" stroke-width="1.2"/>
+          <ellipse cx="248" cy="125" rx="16" ry="28" fill="#FAE4EC" stroke="#D9889A" stroke-width="1.2"/>
+          <ellipse cx="190" cy="126" rx="15" ry="26" fill="#FAE4EC" stroke="#D9889A" stroke-width="1.2"/>
+          <ellipse cx="273" cy="140" rx="14" ry="22" fill="#FAE4EC" stroke="#D9889A" stroke-width="1.2"/>
+          <!-- 指甲色块 -->
+          <ellipse cx="220" cy="94" rx="11" ry="8" fill="#D9889A"/>
+          <ellipse cx="248" cy="100" rx="10" ry="7" fill="#C4E0D6"/>
+          <ellipse cx="190" cy="103" rx="9" ry="7" fill="#D9889A"/>
+          <ellipse cx="273" cy="120" rx="8" ry="6" fill="#F2C4CE" stroke="#D9889A" stroke-width="1"/>
+          <!-- 花朵装饰 -->
+          <circle cx="80" cy="60" r="5" fill="#F2C4CE"/>
+          <circle cx="80" cy="50" r="3" fill="#F2C4CE"/>
+          <circle cx="87" cy="56" r="3" fill="#F2C4CE"/>
+          <circle cx="87" cy="64" r="3" fill="#F2C4CE"/>
+          <circle cx="73" cy="64" r="3" fill="#F2C4CE"/>
+          <circle cx="73" cy="56" r="3" fill="#F2C4CE"/>
+          <circle cx="80" cy="57" r="4" fill="#FBF7F4"/>
+          <text x="220" y="330" text-anchor="middle" font-family="Zen Maru Gothic,sans-serif" font-size="12" fill="#C9748A">师傅照片 / 工作室环境</text>
+          <text x="220" y="348" text-anchor="middle" font-family="Zen Maru Gothic,sans-serif" font-size="10" fill="#D9A0B0">推荐尺寸 440×320px</text>
+        </svg>
+      </div>
+      <div>
+        <span class="sec-kana">about us · 关于我们</span>
+        <h2 class="sec-title">用心做好<br>每一片指甲</h2>
+        <div class="about-tags">
+          <span class="tag">✦ 华人美甲师</span>
+          <span class="tag">✦ 中文沟通</span>
+          <span class="tag mint">✿ 凝胶专业认证</span>
+          <span class="tag mint">✿ 甲床护理</span>
+        </div>
+        <p class="about-text">
+          我是 Hana，来自中国的专业美甲师，在日本取得凝胶美甲认证资格。工作室位于东京 ○○ 区，环境安静私密，专属一对一服务，让您在轻松的氛围中享受专属的美甲时光。
+        </p>
+        <p class="about-text">
+          擅长日系淡雅、法式简约、季节限定等风格，注重甲床健康与美观并重。使用高品质凝胶产品，颜色持久、不易脱落。
+        </p>
+        <div class="about-stats">
+          <div class="astat">
+            <div class="astat-num">300+</div>
+            <div class="astat-label">服务客户</div>
+          </div>
+          <div class="astat">
+            <div class="astat-num">4.9</div>
+            <div class="astat-label">客户评分</div>
+          </div>
+          <div class="astat">
+            <div class="astat-num">3年+</div>
+            <div class="astat-label">美甲经验</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <span class="sec-kana">services & price · 服务与价格</span>
+    <h2 class="sec-title">服务项目</h2>
+    <p class="sec-desc">所有价格均含材料费，无隐藏收费。预约前可发图沟通风格，确认后再下单。</p>
+    <div class="services-grid">
+      <div class="svc-card">
+        <div class="svc-icon">💅</div>
+        <div class="svc-name">素色凝胶 / 单色</div>
+        <p class="svc-desc">简约百搭，适合日常办公。颜色可从色板中自由选择，哑光或亮面均可。</p>
+        <div class="svc-price">¥6,000 <span>起</span></div>
+        <div class="svc-duration">约 60–80 分钟</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🌸</div>
+        <div class="svc-name">设计款 / 手绘</div>
+        <p class="svc-desc">花卉、蕾丝、渐变、大理石等多种风格，可带参考图，师傅一对一还原。</p>
+        <div class="svc-price">¥9,000 <span>起</span></div>
+        <div class="svc-duration">约 90–120 分钟</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">✨</div>
+        <div class="svc-name">法式 / 渐变</div>
+        <p class="svc-desc">经典法式白、彩色法式、晕染渐变，优雅精致，适合婚礼或重要场合。</p>
+        <div class="svc-price">¥8,000 <span>起</span></div>
+        <div class="svc-duration">约 80–100 分钟</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">💎</div>
+        <div class="svc-name">贝壳 / 镭射 / 猫眼</div>
+        <p class="svc-desc">镜面、猫眼、贝壳粉等特殊效果，光线下流光溢彩，视觉冲击力极强。</p>
+        <div class="svc-price">¥9,500 <span>起</span></div>
+        <div class="svc-duration">约 90 分钟</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🪷</div>
+        <div class="svc-name">补甲 / 卸甲</div>
+        <p class="svc-desc">专业卸胶，不伤甲床。补单根断甲，修复甲面，可搭配护甲精华。</p>
+        <div class="svc-price">¥1,500 <span>起/根</span></div>
+        <div class="svc-duration">约 20–40 分钟</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🤍</div>
+        <div class="svc-name">手部护理套餐</div>
+        <p class="svc-desc">去角质 + 手部按摩 + 保湿精华 + 基础美甲，让双手从内到外焕然一新。</p>
+        <div class="svc-price">¥12,000 <span>套餐</span></div>
+        <div class="svc-duration">约 120 分钟</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <span class="sec-kana">works · 作品欣赏</span>
+    <h2 class="sec-title">最新作品</h2>
+    <p class="sec-desc">以下为近期真实作品，可在 LINE / 小红书查看更多。带图预约可完美还原您的理想风格。</p>
+    <div class="gallery-filter">
+      <button class="flt active">全部</button>
+      <button class="flt">日系淡雅</button>
+      <button class="flt">法式经典</button>
+      <button class="flt">设计款</button>
+      <button class="flt">季节限定</button>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item wide tall">
+        <svg viewBox="0 0 330 330" xmlns="http://www.w3.org/2000/svg"><rect width="330" height="330" fill="#FBF0F3"/>
+          <circle cx="165" cy="130" r="70" fill="#F2C4CE" opacity="0.4"/>
+          <text x="165" y="200" text-anchor="middle" font-size="11" font-family="Zen Maru Gothic,sans-serif" fill="#C9748A">作品图 · 宽幅主图</text>
+          <text x="165" y="218" text-anchor="middle" font-size="9" font-family="Zen Maru Gothic,sans-serif" fill="#D9A0B0">推荐 660×660px</text>
+        </svg>
+        <div class="g-label">日系花卉 · 春季限定</div>
+      </div>
+      <div class="g-item">
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="160" fill="#EEF8F5"/>
+          <circle cx="80" cy="70" r="40" fill="#C4E0D6" opacity="0.5"/>
+          <text x="80" y="120" text-anchor="middle" font-size="10" font-family="Zen Maru Gothic,sans-serif" fill="#7DB8A4">作品图片</text>
+        </svg>
+        <div class="g-label">薄荷渐变</div>
+      </div>
+      <div class="g-item">
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="160" fill="#FDF0F3"/>
+          <circle cx="80" cy="70" r="40" fill="#F2C4CE" opacity="0.5"/>
+          <text x="80" y="120" text-anchor="middle" font-size="10" font-family="Zen Maru Gothic,sans-serif" fill="#C9748A">作品图片</text>
+        </svg>
+        <div class="g-label">法式裸粉</div>
+      </div>
+      <div class="g-item tall">
+        <svg viewBox="0 0 160 330" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="330" fill="#FDF8F0"/>
+          <circle cx="80" cy="150" r="55" fill="#FAD4B0" opacity="0.4"/>
+          <text x="80" y="220" text-anchor="middle" font-size="10" font-family="Zen Maru Gothic,sans-serif" fill="#C9A060">作品图片</text>
+          <text x="80" y="236" text-anchor="middle" font-size="9" font-family="Zen Maru Gothic,sans-serif" fill="#D9C090">160×330px</text>
+        </svg>
+        <div class="g-label">猫眼系列</div>
+      </div>
+      <div class="g-item">
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="160" fill="#F5F0FB"/>
+          <circle cx="80" cy="70" r="40" fill="#D4C4F2" opacity="0.5"/>
+          <text x="80" y="120" text-anchor="middle" font-size="10" font-family="Zen Maru Gothic,sans-serif" fill="#9070C0">作品图片</text>
+        </svg>
+        <div class="g-label">镭射紫</div>
+      </div>
+      <div class="g-item">
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="160" fill="#F0F5F0"/>
+          <circle cx="80" cy="70" r="40" fill="#B0D4B0" opacity="0.5"/>
+          <text x="80" y="120" text-anchor="middle" font-size="10" font-family="Zen Maru Gothic,sans-serif" fill="#508050">作品图片</text>
+        </svg>
+        <div class="g-label">贝壳绿</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem">
+      <a href="#book" class="btn-ghost">查看更多作品 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <span class="sec-kana">how to book · 预约流程</span>
+    <h2 class="sec-title">4 步轻松预约</h2>
+    <p class="sec-desc">全程中文沟通，简单方便，没有语言障碍。</p>
+    <div class="process-steps">
+      <div class="pstep">
+        <div class="pstep-num">1</div>
+        <div class="pstep-title">发图沟通</div>
+        <p class="pstep-desc">LINE 或微信发参考图，告诉我们您喜欢的风格和颜色方向。</p>
+      </div>
+      <div class="pstep">
+        <div class="pstep-num">2</div>
+        <div class="pstep-title">确认报价</div>
+        <p class="pstep-desc">根据设计复杂程度给出明确报价，无隐藏费用，确认后预约时间。</p>
+      </div>
+      <div class="pstep">
+        <div class="pstep-num">3</div>
+        <div class="pstep-title">上门服务</div>
+        <p class="pstep-desc">准时到达，享受专属一对一美甲时光。全程轻松，可聊天放松。</p>
+      </div>
+      <div class="pstep">
+        <div class="pstep-num">4</div>
+        <div class="pstep-title">完成付款</div>
+        <p class="pstep-desc">满意后付款，支持现金、PayPay、银行转账。欢迎小红书打卡分享。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <span class="sec-kana">reviews · 客户评价</span>
+    <h2 class="sec-title">她们都爱上了</h2>
+    <p class="sec-desc">来自真实客户的留言，未经修改。</p>
+    <div class="reviews-grid">
+      <div class="rv-card">
+        <div class="rv-stars">★★★★★</div>
+        <p class="rv-text">终于找到会说中文的美甲师！不用担心说不清楚，带着参考图来，Hana 完全还原了我想要的风格，比图还好看！</p>
+        <div class="rv-author">小雨 · 新宿区</div>
+        <div class="rv-detail">法式渐变 · 2024.11</div>
+      </div>
+      <div class="rv-card">
+        <div class="rv-stars">★★★★★</div>
+        <p class="rv-text">环境超级舒适，很安静，不会像有些店那样吵。凝胶做完两周了还很完整，没有翘边，持久度真的好。</p>
+        <div class="rv-author">Yuki · 世田谷区</div>
+        <div class="rv-detail">花卉设计款 · 2024.10</div>
+      </div>
+      <div class="rv-card">
+        <div class="rv-stars">★★★★★</div>
+        <p class="rv-text">第一次做猫眼，Hana 耐心解释了不同颜色的效果，帮我选了最适合的。做完收到好多同事夸奖，超级开心！</p>
+        <div class="rv-author">阿玲 · 渋谷区</div>
+        <div class="rv-detail">猫眼系列 · 2024.12</div>
+      </div>
+      <div class="rv-card">
+        <div class="rv-stars">★★★★★</div>
+        <p class="rv-text">以为日本美甲会很贵，没想到这里性价比超高，而且品质不输那些大店。已经成为固定客，每个月必来！</p>
+        <div class="rv-author">萌萌 · 杉并区</div>
+        <div class="rv-detail">素色凝胶 · 2024.09</div>
+      </div>
+      <div class="rv-card">
+        <div class="rv-stars">★★★★☆</div>
+        <p class="rv-text">手部护理套餐做完手嫩了好多！按摩很舒服，差点睡着哈哈。唯一就是当天档期有点紧，建议提早预约。</p>
+        <div class="rv-author">Lily · 港区</div>
+        <div class="rv-detail">手部护理套餐 · 2024.11</div>
+      </div>
+      <div class="rv-card">
+        <div class="rv-stars">★★★★★</div>
+        <p class="rv-text">卸甲非常温和，之前去别的地方卸了以后甲床受损，这次完全没有！而且补做的新款也好好看，下次还来。</p>
+        <div class="rv-author">小橙 · 文京区</div>
+        <div class="rv-detail">卸甲+设计款 · 2024.12</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <span class="sec-kana">faq · 常见问题</span>
+    <h2 class="sec-title">预约前须知</h2>
+    <p class="sec-desc">有其他问题欢迎直接联系，不用客气。</p>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <div class="faq-q">可以带参考图来吗？</div>
+        <div class="faq-a">当然可以！建议提前通过 LINE 或微信发图，这样师傅可以提前准备材料，当天效率更高，效果也更好。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">凝胶能维持多久？</div>
+        <div class="faq-a">一般可维持 3–4 周，具体因个人甲质和日常活动而定。做完后避免长时间泡水，寿命会更长。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">怀孕或哺乳期可以做吗？</div>
+        <div class="faq-a">建议咨询妇产科医生后再决定。我们使用低气味产品，但仍建议谨慎，以您和宝宝的健康为优先。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">可以当天预约吗？</div>
+        <div class="faq-a">档期充足时可以接受当天预约，但建议提前 2–3 天联系，以便确保您想要的时间段有空位。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">上门地址在哪里？</div>
+        <div class="faq-a">工作室地址预约确认后告知，位于东京 ○○ 区，交通便利，距最近车站步行约 ○ 分钟。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">可以自己带颜色来吗？</div>
+        <div class="faq-a">目前仅使用工作室备有的材料，以确保质量和安全。如有特定色号需求，可提前告知，我们会尽量备货。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">支持哪些付款方式？</div>
+        <div class="faq-a">支持现金、PayPay、银行转账（振込）。暂不接受信用卡，请提前准备好付款方式。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">取消或更改预约怎么办？</div>
+        <div class="faq-a">请在预约时间 24 小时前联系我们取消或更改，当天取消可能收取一定手续费，请理解。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section id="book">
+  <div class="container">
+    <p class="book-title">想好了就来预约吧 ✦</p>
+    <p class="book-sub">选择您最方便的方式联系，通常 1 小时内回复</p>
+    <div class="book-methods">
+      <a href="https://line.me/ti/p/XXXXXXXX" class="bm-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        LINE 预约
+      </a>
+      <a href="https://www.xiaohongshu.com" class="bm-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="4"/><line x1="19" y1="5" x2="19.01" y2="5"/></svg>
+        小红书私信
+      </a>
+      <a href="weixin://dl/business" class="bm-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M12 2C6.48 2 2 6.02 2 11c0 2.76 1.28 5.23 3.3 6.94L4 22l4.36-1.59A10.66 10.66 0 0 0 12 21c5.52 0 10-4.02 10-9S17.52 2 12 2z"/></svg>
+        微信：HANA_NAIL
+      </a>
+    </div>
+    <p class="book-note">营业时间：周二至周日 10:00–19:00 · 周一定休 · 节假日照常营业</p>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Hana Nail Studio · 花ネイルスタジオ</strong></p>
+  <p style="margin-top:0.4rem">© 2025 Hana Nail Studio · 东京日系美甲工作室 · 华人美甲师</p>
+</footer>
+
+<script>
+// 樱花粒子
+const sakura = document.getElementById('sakura');
+for(let i=0;i<18;i++){
+  const p = document.createElement('div');
+  p.className='petal';
+  p.style.cssText=`
+    left:${Math.random()*100}%;
+    width:${6+Math.random()*6}px;
+    height:${6+Math.random()*6}px;
+    animation-duration:${8+Math.random()*12}s;
+    animation-delay:${Math.random()*10}s;
+    opacity:${0.3+Math.random()*0.4};
+    transform:rotate(${Math.random()*360}deg);
+  `;
+  sakura.appendChild(p);
+}
+
+// Gallery filter
+document.querySelectorAll('.flt').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.flt').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item=>{
+  item.addEventListener('click',()=>{
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!isOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
